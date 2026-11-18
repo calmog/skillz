@@ -14,7 +14,7 @@ Every PR ships with a linked ticket, so the merge log doubles as a changelog and
 real progress. The flow is the same for every tracker; only the commands differ:
 
 1. **Find the repo(s) with changes.**
-2. **Ensure a ticket exists** — file one if none.
+2. **Ensure a ticket exists** — if none, propose one and file it only after the user approves.
 3. **Open the PR** referencing the ticket, with a resume footer.
 4. **Stamp the ticket** with a `Resolved by` line pointing at the PR.
 5. **Move the ticket to In review** (adding it to the board first if needed).
@@ -45,8 +45,9 @@ ticket).
 
 ## Step 2 — Ensure a ticket exists
 
-User gave a ticket id → use it. Otherwise search the tracker for a matching open ticket, then
-file one if none (backend file, Step 2).
+User gave a ticket id → use it. Otherwise search the tracker for a matching open ticket. None
+found → **propose** the title and a one-line problem and wait for the user's OK on that ticket;
+only then file it (backend file, Step 2). Never file a ticket unasked, even to unblock the PR.
 
 **Where the content comes from:**
 - **Title** — short phrase stating the *problem*, not the fix ("Export fails for files over
