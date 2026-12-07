@@ -3,8 +3,8 @@ name: status-report
 description: >-
   Report where a session or run stands, in a fixed format: a headline count of goals fixed
   locally and how many still need merge, a goal table with status icons, a table of decisions
-  waiting on the user (each with context and a researched recommendation), and a table of small
-  decisions the session made itself. Use when the user asks "status", "where are we", "what's
+  waiting on the user (each with context and a researched recommendation), and the items the
+  session re-checked and took off the user's list to settle itself. Use when the user asks "status", "where are we", "what's
   left", "what's waiting on me", "status for each goal", "give me a status update", or at the
   hand-back of a multi-goal run (orchestrator, overnight run, several tickets). NOT a progress
   ping while work is unblocked, and NOT a recap of how the work was done.
@@ -34,10 +34,11 @@ end the line at `fixed locally`. If X is 0, write `0/Y` plainly.
 
 | | Goal | Progress | Where it stands | Next (who) |
 
-- Icon column, one of exactly these four:
+- Icon column, one of exactly these five:
   - ✅ merged or done
   - 🔀 fixed locally, at any step before merge
-  - ⏳ in progress, not fixed locally yet
+  - 🚧 being built, not fixed locally yet
+  - ⏳ pending, not started
   - 🛑 blocked on the user, and the row points to a decision in §3 (`you: decision 1`)
 - **Goal**: 1-4 words, in the order the goals were set.
 - **Progress**: `k/4`.
@@ -64,16 +65,23 @@ end the line at `fixed locally`. If X is 0, write `0/Y` plainly.
 - A question for a third party goes in as "send this question to X?", with the draft ready.
 - Nothing waiting → write `Nothing waiting on you.` under the heading, no table.
 
-## 4. Small decisions I made myself
+## 4. Taken off your list
 
 | Decision | Context | Decided | Source |
 
-A decision goes here, not in §3, only if it is small (technical, low impact) **and** easy to
-reverse (a config value, a regenerated file, a revertible commit). Make the call with the same
-sources as §3, act on it, then list it. If it is small but hard to reverse (a data migration,
-a message sent, a public release, a deleted resource), don't do it: put it in §3 for an
-approval before you act. Same column rules as §3. Close the section with one line:
-`Say so to reverse any.` No small decisions → leave the section out.
+This section exists to make you re-check what you're waiting on the user for. It is not a log
+of calls you already made during the work; those are never listed.
+
+Before you write §3, go through every item that was waiting on the user when the report was
+asked for, and ask of each: can I settle this myself now? An item can come off the user's list
+only if it is small (technical, low impact) **and** easy to reverse (a config value, a
+regenerated file, a revertible commit). For each one that qualifies, get the answer from the
+same sources as §3, act on it, and list it here. Everything else stays in §3, including small
+items that are hard to reverse (a data migration, a message sent, a public release, a deleted
+resource), so the user can approve them before you act.
+
+Same column rules as §3. Close the section with one line: `Say so to reverse any.` If nothing
+came off the list, leave the section out. Don't add rows to fill it.
 
 ## Cut
 
@@ -84,7 +92,7 @@ approval before you act. Same column rules as §3. Close the section with one li
 
 ## Example
 
-**5/7 fixed locally · 3 need merge**
+**5/8 fixed locally · 3 need merge**
 
 | | Goal | Progress | Where it stands | Next (who) |
 |---|---|---|---|---|
@@ -92,7 +100,8 @@ approval before you act. Same column rules as §3. Close the section with one li
 | ✅ | CSV export encoding | 4/4 | Merged | — |
 | 🔀 | Rate-limit retries, Dashboard empty state | 3/4 | PRs #212, #214 open, CI green | you: approve merge |
 | 🔀 | Webhook signature check | 3/4 | PR #215 open, review comment fixed | you: approve merge |
-| ⏳ | Invoice PDF layout | 0/4 | Layout half done | me: finish layout |
+| 🚧 | Invoice PDF layout | 0/4 | Layout half done | me: finish layout |
+| ⏳ | Audit log export | 0/4 | Not started, after Invoice PDF | me: start next |
 | 🛑 | SSO for client tenant | 0/4 | Blocked: no IdP metadata | you: decision 1 |
 
 **Decisions for you**
@@ -102,11 +111,11 @@ approval before you act. Same column rules as §3. Close the section with one li
 | 1 | **SSO metadata** | The client hasn't sent IdP metadata, so SSO can't be built or tested; their IT took 5 days last time. | Send the drafted request today, build against a mock IdP meanwhile. | context |
 | 2 | **Retry ceiling** | 5 retries can hold a request up to 30s, which looks like a hang; 3 caps it at 7s but drops more during outages. | 3 retries, plus a log line on the final failure. | web: provider docs, my-code-review |
 
-**Small decisions I made myself**
+**Taken off your list**
 
 | Decision | Context | Decided | Source |
 |---|---|---|---|
-| **Snapshot update** | 2 failing snapshots differ only in font rendering, not layout. | Regenerated them. | context |
-| **Clock skew** | The webhook check allowed 10 min of skew; the provider recommends 5. | Set to 5 min. | web: provider docs |
+| **Snapshot update** | Was waiting on you to approve new snapshots; the 2 failures differ only in font rendering, not layout. | Regenerated them. | context |
+| **Clock skew** | Was waiting on you to pick 10 or 5 min of allowed skew; the provider recommends 5. | Set to 5 min. | web: provider docs |
 
 Say so to reverse any.
