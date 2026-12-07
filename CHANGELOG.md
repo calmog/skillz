@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07
+
+### Added
+- **status-report** skill. A fixed shape for status updates on a session or multi-goal run: a done/N headline, one line per goal (steps reached, flags, whose move), and the decisions waiting on the user, each with context and a recommendation.
+
 ## 2026-07-27
 
 ### Added
