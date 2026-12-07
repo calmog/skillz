@@ -86,6 +86,10 @@ came off the list, leave the section out. Don't add rows to fill it.
 ## Cut
 
 - How you verified, which tools ran, steps that went fine.
+- "Unknown" or "not checked" on anything one lookup with a tool you have would settle (a
+  ticket, a Todoist task, a file). Do the lookup before writing the report. If the item turns
+  out done, it's not news: leave it out. Flag something as unknown only when no tool can
+  answer it.
 - A goal from §2 repeated in §3, except as the `you: decision N` pointer.
 - Waiting states that need nothing from the user: they stay in §2, with the person named.
 - Prose between the sections. Every line of the report sits in the headline or a table.
