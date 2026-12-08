@@ -51,6 +51,11 @@ end the line at `fixed locally`. If X is 0, write `0/Y` plainly.
 
 | # | Decision | Context | Recommendation | Source |
 
+Only technical or product decisions: a choice between options that changes what gets built or
+how it behaves. A go-ahead for the next step (commit, push, open a PR, merge, deploy, file a
+ticket) is never a decision row, even when a rule requires the user's OK for it; it goes in §2's
+**Next (who)** as `you: OK <step>`, and that row's icon follows its state, not 🛑.
+
 - **Decision**: bold, 1-3 words.
 - **Context**: one short sentence a person can read without the code: what it blocks, the
   options and what each costs.
