@@ -46,6 +46,11 @@ end the line at `fixed locally`. If X is 0, write `0/Y` plainly.
   next (tests not re-run after a fix, a dependency on another goal).
 - **Next (who)**: `me: <action>`, `you: <action>`, `<person>: <action>`, or `—` when done.
 - Goals with the same state and next step share one row (`A, B, C`).
+- **Only your own goals.** When this session is one of several (a team leader with worker
+  sessions), a goal you handed to another session or the team leader is done on your side:
+  ✅ with `—`. **Next (who)** never names another session or the team leader; they already know
+  their own work. The one exception: your own goal is blocked on their work, written as
+  `waiting: <session>, <what>`.
 
 ## 3. Decisions for you
 
@@ -96,7 +101,8 @@ came off the list, leave the section out. Don't add rows to fill it.
   out done, it's not news: leave it out. Flag something as unknown only when no tool can
   answer it.
 - A goal from §2 repeated in §3, except as the `you: decision N` pointer.
-- Waiting states that need nothing from the user: they stay in §2, with the person named.
+- Waiting states that need nothing from the user: they stay in §2, with the person named (someone
+  outside the run, never another session or the team leader).
 - Prose between the sections. Every line of the report sits in the headline or a table.
 
 ## Example
