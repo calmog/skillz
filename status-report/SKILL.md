@@ -17,6 +17,13 @@ The reader wants three things: how far each goal got, what only they can decide,
 decided for them. The format is fixed so every report reads the same. Do not add, rename or
 reorder sections, columns or icons.
 
+## One round of lookups
+
+A report's cost is the number of tool rounds, because each round re-reads the whole session.
+First list everything the report needs checked (ticket, PR and CI state, files, any web search
+for §3), then send all of it as parallel tool calls in a single round. A second round is only
+for something the first one revealed.
+
 ## Steps every goal goes through
 
 `fixed locally → tests/CI green → PR → merged`, counted as `k/4`. **Fixed locally** means the
@@ -85,8 +92,9 @@ of calls you already made during the work; those are never listed.
 Before you write §3, go through every item that was waiting on the user when the report was
 asked for, and ask of each: can I settle this myself now? An item can come off the user's list
 only if it is small (technical, low impact) **and** easy to reverse (a config value, a
-regenerated file, a revertible commit). For each one that qualifies, get the answer from the
-same sources as §3, act on it, and list it here. Everything else stays in §3, including small
+regenerated file, a revertible commit) **and** settling it takes at most two tool calls. For
+each one that qualifies, get the answer from the same sources as §3, act on it, and list it
+here. Everything else stays in §3, including items that need more work than that and small
 items that are hard to reverse (a data migration, a message sent, a public release, a deleted
 resource), so the user can approve them before you act.
 
@@ -107,16 +115,13 @@ came off the list, leave the section out. Don't add rows to fill it.
 
 ## Example
 
-**5/8 fixed locally · 3 need merge**
+**3/5 fixed locally · 2 need merge**
 
 | | Goal | Progress | Where it stands | Next (who) |
 |---|---|---|---|---|
 | ✅ | Login redirect loop | 4/4 | Merged | — |
-| ✅ | CSV export encoding | 4/4 | Merged | — |
 | 🔀 | Rate-limit retries, Dashboard empty state | 3/4 | PRs #212, #214 open, CI green | you: approve merge |
-| 🔀 | Webhook signature check | 3/4 | PR #215 open, review comment fixed | you: approve merge |
 | 🚧 | Invoice PDF layout | 0/4 | Layout half done | me: finish layout |
-| ⏳ | Audit log export | 0/4 | Not started, after Invoice PDF | me: start next |
 | 🛑 | SSO for client tenant | 0/4 | Blocked: no IdP metadata | you: decision 1 |
 
 **Decisions for you**
@@ -124,13 +129,11 @@ came off the list, leave the section out. Don't add rows to fill it.
 | # | Decision | Context | Recommendation | Source |
 |---|---|---|---|---|
 | 1 | **SSO metadata** | The client hasn't sent IdP metadata, so SSO can't be built or tested; their IT took 5 days last time. | Send the drafted request today, build against a mock IdP meanwhile. | context |
-| 2 | **Retry ceiling** | 5 retries can hold a request up to 30s, which looks like a hang; 3 caps it at 7s but drops more during outages. | 3 retries, plus a log line on the final failure. | web: provider docs, my-code-review |
 
 **Taken off your list**
 
 | Decision | Context | Decided | Source |
 |---|---|---|---|
-| **Snapshot update** | Was waiting on you to approve new snapshots; the 2 failures differ only in font rendering, not layout. | Regenerated them. | context |
 | **Clock skew** | Was waiting on you to pick 10 or 5 min of allowed skew; the provider recommends 5. | Set to 5 min. | web: provider docs |
 
 Say so to reverse any.
