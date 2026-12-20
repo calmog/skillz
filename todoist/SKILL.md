@@ -153,6 +153,7 @@ The MCP and the Todoist UI **cannot move a completed ("filled") task** — you m
        -H "Authorization: Bearer $TOKEN" --data-urlencode "commands=$CMD"
      ```
    - Success = response contains `"sync_status": { "<uuid>": "ok" }`. (Endpoint: `https://api.todoist.com/api/v1/sync`; Sync API only — REST has no day_order.)
+   - **`ok` is not proof — 20.12.2026 the bulk `item_update_day_orders` answered `ok` and left most tasks at `day_order: -1`.** What works: one `item_update` per request, `{"type":"item_update","args":{"id":"<id>","day_order":1}}`, which INSERTS the task at that position and shifts the rest down. So send the tasks in **reverse** of the wanted order, each with `day_order: 1`, one request per task (a multi-command batch of these returned `ITEM_NOT_FOUND`). Then read back `GET /api/v1/tasks/filter?query=today` sorted by `day_order` (the Sync read with `sync_token=*` returned stale values).
 
 ---
 
